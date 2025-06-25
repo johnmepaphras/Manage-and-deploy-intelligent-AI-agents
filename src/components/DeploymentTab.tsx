@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -9,8 +8,6 @@ import { Input } from '@/components/ui/input';
 import { 
   Globe, 
   MessageSquare, 
-  Mail, 
-  Smartphone, 
   Users,
   Settings,
   ExternalLink,
@@ -30,20 +27,6 @@ const DeploymentTab = () => {
       name: 'Microsoft Teams',
       description: 'Deploy as a Teams bot for internal use',
       icon: MessageSquare,
-      status: 'draft',
-      endpoint: null
-    },
-    {
-      name: 'Email Integration',
-      description: 'Process emails and respond automatically',
-      icon: Mail,
-      status: 'draft',
-      endpoint: null
-    },
-    {
-      name: 'Mobile App API',
-      description: 'Integrate with mobile applications via API',
-      icon: Smartphone,
       status: 'draft',
       endpoint: null
     }
