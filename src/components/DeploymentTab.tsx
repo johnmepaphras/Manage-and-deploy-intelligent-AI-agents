@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -9,8 +8,6 @@ import { Input } from '@/components/ui/input';
 import { 
   MessageSquare, 
   Globe, 
-  Smartphone, 
-  Share2,
   Copy,
   ExternalLink,
   CheckCircle,
@@ -39,22 +36,6 @@ const DeploymentTab = () => {
       icon: Globe,
       color: 'bg-blue-100 text-blue-600',
       available: true,
-      deployed: false
-    },
-    {
-      name: 'Mobile App',
-      description: 'Native mobile integration for iOS and Android',
-      icon: Smartphone,
-      color: 'bg-green-100 text-green-600',
-      available: true,
-      deployed: false
-    },
-    {
-      name: 'SharePoint',
-      description: 'Integrate with SharePoint sites and pages',
-      icon: Share2,
-      color: 'bg-orange-100 text-orange-600',
-      available: false,
       deployed: false
     }
   ];
