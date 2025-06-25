@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+
+import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -6,122 +7,87 @@ import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { 
-  MessageSquare, 
   Globe, 
-  Copy,
-  ExternalLink,
-  CheckCircle,
+  MessageSquare, 
+  Mail, 
+  Smartphone, 
   Users,
-  Settings
+  Settings,
+  ExternalLink,
+  Copy
 } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
 
 const DeploymentTab = () => {
-  const [isDeployed, setIsDeployed] = useState(false);
-  const [agentUrl] = useState('https://agent.copilot-studio.com/agents/new-agent-xyz123');
-  const { toast } = useToast();
-
   const deploymentChannels = [
     {
-      name: 'Microsoft Teams',
-      description: 'Deploy directly to Teams for seamless collaboration',
+      name: 'Web Chat Widget',
+      description: 'Embed agent as a chat widget on your website',
       icon: MessageSquare,
-      color: 'bg-purple-100 text-purple-600',
-      available: true,
-      deployed: true
+      status: 'active',
+      endpoint: 'https://api.kkc.ai/agents/chat/abc123'
     },
     {
-      name: 'Web Chat',
-      description: 'Embed on websites with customizable chat widget',
-      icon: Globe,
-      color: 'bg-blue-100 text-blue-600',
-      available: true,
-      deployed: false
+      name: 'Microsoft Teams',
+      description: 'Deploy as a Teams bot for internal use',
+      icon: MessageSquare,
+      status: 'draft',
+      endpoint: null
+    },
+    {
+      name: 'Email Integration',
+      description: 'Process emails and respond automatically',
+      icon: Mail,
+      status: 'draft',
+      endpoint: null
+    },
+    {
+      name: 'Mobile App API',
+      description: 'Integrate with mobile applications via API',
+      icon: Smartphone,
+      status: 'draft',
+      endpoint: null
     }
   ];
-
-  const teamMembers = [
-    { name: 'Sarah Johnson', role: 'Admin', access: 'Full Access', avatar: 'SJ' },
-    { name: 'Mike Chen', role: 'Editor', access: 'Edit Only', avatar: 'MC' },
-    { name: 'Lisa Rodriguez', role: 'Viewer', access: 'Read Only', avatar: 'LR' }
-  ];
-
-  const handleCopyUrl = () => {
-    navigator.clipboard.writeText(agentUrl);
-    toast({
-      title: "URL Copied",
-      description: "Agent URL has been copied to clipboard",
-    });
-  };
-
-  const handleDeploy = () => {
-    setIsDeployed(true);
-    toast({
-      title: "Agent Deployed",
-      description: "Your agent is now live and ready to use",
-    });
-  };
 
   return (
     <div className="space-y-6">
       {/* Deployment Status */}
       <Card>
         <CardHeader>
-          <div className="flex items-center justify-between">
-            <div>
-              <CardTitle>Deployment Status</CardTitle>
-              <CardDescription>
-                Manage your agent deployment and access settings
-              </CardDescription>
-            </div>
-            <Badge 
-              variant={isDeployed ? 'default' : 'secondary'}
-              className={isDeployed ? 'bg-green-100 text-green-700' : ''}
-            >
-              {isDeployed ? 'Deployed' : 'Draft'}
-            </Badge>
-          </div>
+          <CardTitle>Deployment Status</CardTitle>
+          <CardDescription>
+            Current deployment status and performance metrics
+          </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <Label htmlFor="deploy-switch">Deploy Agent</Label>
-                <p className="text-sm text-gray-500">Make your agent available to users</p>
-              </div>
-              <Switch 
-                id="deploy-switch"
-                checked={isDeployed}
-                onCheckedChange={setIsDeployed}
-              />
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+            <div className="text-center p-4 bg-green-50 rounded-lg">
+              <div className="text-2xl font-bold text-green-600">1</div>
+              <div className="text-sm text-gray-600">Active Deployments</div>
             </div>
+            <div className="text-center p-4 bg-blue-50 rounded-lg">
+              <div className="text-2xl font-bold text-blue-600">1,247</div>
+              <div className="text-sm text-gray-600">Total Interactions</div>
+            </div>
+            <div className="text-center p-4 bg-purple-50 rounded-lg">
+              <div className="text-2xl font-bold text-purple-600">98.5%</div>
+              <div className="text-sm text-gray-600">Success Rate</div>
+            </div>
+            <div className="text-center p-4 bg-orange-50 rounded-lg">
+              <div className="text-2xl font-bold text-orange-600">2.3s</div>
+              <div className="text-sm text-gray-600">Avg Response Time</div>
+            </div>
+          </div>
 
-            {isDeployed && (
-              <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
-                <div className="flex items-center gap-2 mb-2">
-                  <CheckCircle className="w-5 h-5 text-green-600" />
-                  <span className="font-medium text-green-800">Agent is Live</span>
-                </div>
-                <p className="text-sm text-green-700 mb-3">
-                  Your agent is deployed and accessible to authorized users
-                </p>
-                <div className="flex items-center gap-2">
-                  <Input value={agentUrl} readOnly className="flex-1 text-sm" />
-                  <Button size="sm" variant="outline" onClick={handleCopyUrl}>
-                    <Copy className="w-4 h-4" />
-                  </Button>
-                  <Button size="sm" variant="outline">
-                    <ExternalLink className="w-4 h-4" />
-                  </Button>
-                </div>
-              </div>
-            )}
-
-            {!isDeployed && (
-              <Button onClick={handleDeploy} className="w-full bg-blue-600 hover:bg-blue-700">
-                Deploy Agent
-              </Button>
-            )}
+          <div className="flex gap-2">
+            <Button className="bg-green-600 hover:bg-green-700">
+              <Globe className="w-4 h-4 mr-2" />
+              Deploy Agent
+            </Button>
+            <Button variant="outline">
+              <Settings className="w-4 h-4 mr-2" />
+              Advanced Settings
+            </Button>
           </div>
         </CardContent>
       </Card>
@@ -131,136 +97,87 @@ const DeploymentTab = () => {
         <CardHeader>
           <CardTitle>Deployment Channels</CardTitle>
           <CardDescription>
-            Choose where your agent will be available to users
+            Choose where and how users can interact with your agent
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="space-y-4">
             {deploymentChannels.map((channel) => (
-              <Card key={channel.name} className="border">
-                <CardContent className="p-4">
-                  <div className="flex items-start justify-between mb-3">
-                    <div className="flex items-center gap-3">
-                      <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${channel.color}`}>
-                        <channel.icon className="w-5 h-5" />
+              <div key={channel.name} className="flex items-center justify-between p-4 border rounded-lg">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                    <channel.icon className="w-5 h-5 text-blue-600" />
+                  </div>
+                  <div>
+                    <h4 className="font-medium">{channel.name}</h4>
+                    <p className="text-sm text-gray-500">{channel.description}</p>
+                    {channel.endpoint && (
+                      <div className="flex items-center gap-2 mt-1">
+                        <code className="text-xs bg-gray-100 px-2 py-1 rounded">
+                          {channel.endpoint}
+                        </code>
+                        <Button variant="ghost" size="sm" className="h-6 w-6 p-0">
+                          <Copy className="w-3 h-3" />
+                        </Button>
                       </div>
-                      <div>
-                        <h3 className="font-medium">{channel.name}</h3>
-                        <p className="text-sm text-gray-500">{channel.description}</p>
-                      </div>
-                    </div>
-                    {channel.deployed && (
-                      <Badge variant="secondary" className="bg-green-50 text-green-700">
-                        Active
-                      </Badge>
                     )}
                   </div>
-                  <Button 
-                    variant={channel.deployed ? "outline" : "default"}
-                    size="sm" 
-                    className="w-full"
-                    disabled={!channel.available}
+                </div>
+                <div className="flex items-center gap-2">
+                  <Badge 
+                    variant="secondary" 
+                    className={channel.status === 'active' ? 'bg-green-50 text-green-700' : 'bg-gray-50 text-gray-700'}
                   >
-                    {channel.deployed ? 'Configure' : channel.available ? 'Deploy' : 'Coming Soon'}
+                    {channel.status.charAt(0).toUpperCase() + channel.status.slice(1)}
+                  </Badge>
+                  <Button variant="outline" size="sm">
+                    {channel.status === 'active' ? 'Configure' : 'Setup'}
                   </Button>
-                </CardContent>
-              </Card>
+                </div>
+              </div>
             ))}
           </div>
         </CardContent>
       </Card>
 
-      {/* Teams Integration */}
+      {/* Access Control */}
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <MessageSquare className="w-5 h-5 text-purple-600" />
-            Microsoft Teams Integration
-          </CardTitle>
+          <CardTitle>Access Control</CardTitle>
           <CardDescription>
-            Deploy your agent directly to Microsoft Teams
+            Manage who can access and use your agent
           </CardDescription>
         </CardHeader>
-        <CardContent>
-          <div className="space-y-4">
-            <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
-              <h4 className="font-medium text-purple-800 mb-2">Teams Bot Deployed</h4>
-              <p className="text-sm text-purple-700 mb-3">
-                Your agent is available in Microsoft Teams and can be added to channels and chats
-              </p>
-              <div className="flex gap-2">
-                <Button size="sm" variant="outline">
-                  <Settings className="w-4 h-4 mr-2" />
-                  Configure
-                </Button>
-                <Button size="sm" variant="outline">
-                  <ExternalLink className="w-4 h-4 mr-2" />
-                  Open in Teams
-                </Button>
-              </div>
-            </div>
-
+        <CardContent className="space-y-4">
+          <div className="flex items-center justify-between">
             <div>
-              <h4 className="font-medium mb-2">Teams Features</h4>
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm">Direct Messages</span>
-                  <Switch defaultChecked />
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm">Channel Mentions</span>
-                  <Switch defaultChecked />
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm">File Sharing</span>
-                  <Switch />
-                </div>
-              </div>
+              <Label htmlFor="public-access">Public Access</Label>
+              <p className="text-sm text-gray-500">Allow anyone to interact with your agent</p>
             </div>
+            <Switch id="public-access" />
           </div>
-        </CardContent>
-      </Card>
-
-      {/* Access Management */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Users className="w-5 h-5" />
-            Access Management
-          </CardTitle>
-          <CardDescription>
-            Control who can access and manage your agent
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <Button variant="outline">
-                <Users className="w-4 h-4 mr-2" />
-                Add Team Member
-              </Button>
+          
+          <div className="flex items-center justify-between">
+            <div>
+              <Label htmlFor="auth-required">Authentication Required</Label>
+              <p className="text-sm text-gray-500">Require users to authenticate before using the agent</p>
             </div>
+            <Switch id="auth-required" defaultChecked />
+          </div>
 
-            <div className="space-y-3">
-              {teamMembers.map((member) => (
-                <div key={member.name} className="flex items-center justify-between p-3 border rounded-lg">
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-sm font-medium text-blue-600">
-                      {member.avatar}
-                    </div>
-                    <div>
-                      <h4 className="font-medium text-sm">{member.name}</h4>
-                      <p className="text-xs text-gray-500">{member.role}</p>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <Badge variant="secondary" className="text-xs">
-                      {member.access}
-                    </Badge>
-                  </div>
-                </div>
-              ))}
-            </div>
+          <div>
+            <Label htmlFor="allowed-domains">Allowed Domains</Label>
+            <p className="text-sm text-gray-500 mb-2">Comma-separated list of domains that can embed this agent</p>
+            <Input 
+              id="allowed-domains" 
+              placeholder="example.com, company.com"
+              className="mt-1"
+            />
+          </div>
+
+          <div className="flex items-center gap-2">
+            <Users className="w-4 h-4 text-gray-400" />
+            <span className="text-sm text-gray-600">Currently accessible by: <strong>KKC Team Members</strong></span>
           </div>
         </CardContent>
       </Card>
